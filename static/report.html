@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillGap AI — Analysis Report</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Minimal Header -->
+  <header class="app-header">
+    <div class="container-max app-header-inner">
+      <a href="/" class="logo-text">SkillGap AI</a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link">Analyse</a>
+        <a href="/report" class="nav-link active">Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container-max" style="padding-top: 32px; padding-bottom: 64px;">
+    
+    <!-- Top Verdict Banner (Part 2 Feature 1) -->
+    <div id="verdictBanner" class="card" style="padding: 18px 20px; background-color: var(--surface); border: 1px solid var(--border); margin-bottom: 24px; display: flex; align-items: flex-start; gap: 12px;">
+      <div style="flex: 1;">
+        <span class="text-12 text-muted" style="text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; display: block; margin-bottom: 4px;">Overall Verdict</span>
+        <p id="verdictText" style="font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.5;"></p>
+      </div>
+    </div>
+
+    <!-- Header Action Row -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px;">
+      <div>
+        <h1 class="text-20" style="margin-bottom: 4px;">Career Gap Report</h1>
+        <p id="reportSubheader" class="text-13 text-muted"></p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button id="downloadPdfBtn" type="button" class="btn btn-secondary btn-sm">
+          Download PDF
+        </button>
+        <a href="/" class="btn btn-primary btn-sm">
+          New analysis
+        </a>
+      </div>
+    </div>
+
+    <!-- 3 Tabs: Overview | Evidence | Roadmap -->
+    <div class="tabs-nav" role="tablist" style="margin-bottom: 24px;">
+      <button type="button" class="tab-btn active" role="tab" id="tabOverviewBtn" aria-selected="true" aria-controls="tabOverview">
+        Overview
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabEvidenceBtn" aria-selected="false" aria-controls="tabEvidence">
+        Evidence
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabRoadmapBtn" aria-selected="false" aria-controls="tabRoadmap">
+        Roadmap
+      </button>
+    </div>
+
+    <!-- Tab 1: Overview (Horizontal Match Bars & Role Summaries) -->
+    <section id="tabOverview" role="tabpanel" aria-labelledby="tabOverviewBtn">
+      
+      <!-- Match Bars Section -->
+      <div class="card" style="margin-bottom: 24px;">
+        <h3 class="text-16" style="margin-bottom: 6px;">Role Match Comparison</h3>
+        <p class="text-13 text-muted" style="margin-bottom: 20px;">
+          Calculated by earned skill weights against role requirements.
+        </p>
+        <div id="horizontalBarsContainer" style="display: flex; flex-direction: column; gap: 18px;">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Role Cards Breakdown -->
+      <div id="roleCardsGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px;">
+        <!-- Populated by JS -->
+      </div>
+
+    </section>
+
+    <!-- Tab 2: Evidence (Per-Skill Inspector) -->
+    <section id="tabEvidence" role="tabpanel" aria-labelledby="tabEvidenceBtn" style="display: none;">
+      
+      <div class="card" style="padding: 0; overflow: hidden;">
+        
+        <!-- Role Filter Subtabs -->
+        <div style="padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background-color: var(--surface);">
+          <div>
+            <h3 class="text-16" style="margin-bottom: 2px;">Per-Skill Evidence Inspector</h3>
+            <p class="text-12 text-muted">Direct quoted snippets anchored to resume text</p>
+          </div>
+          <div id="evidenceRolePills" style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Evidence Table -->
+        <div style="overflow-x: auto;">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th style="width: 28%;">Skill & Category</th>
+                <th style="width: 10%; text-align: center;">Weight</th>
+                <th style="width: 14%; text-align: center;">Rating</th>
+                <th style="width: 48%;">Grounded Resume Quote & Tips</th>
+              </tr>
+            </thead>
+            <tbody id="evidenceTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Tab 3: Roadmap (Ranked Gaps, Progress Tracking, Timeline) -->
+    <section id="tabRoadmap" role="tabpanel" aria-labelledby="tabRoadmapBtn" style="display: none;">
+      
+      <!-- Top Roadmap Bar: Progress Tracking & Timeline Estimate -->
+      <div class="card-sm" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; background-color: var(--surface);">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-weight: 600; font-size: 14px;">Progress:</span>
+          <span id="roadmapProgressCounter" style="font-weight: 600; font-size: 14px; color: var(--accent);">0 of 0 done</span>
+        </div>
+        <div id="timelineEstimateBox" class="text-13 text-muted">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Ranked Gaps List -->
+      <div id="roadmapList" style="display: flex; flex-direction: column; gap: 12px;">
+        <!-- Populated by JS -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Evidence Side Drawer (Modal/Drawer for deep inspecting snippets) -->
+  <div id="drawerOverlay" style="display: none; position: fixed; inset: 0; background-color: rgba(0,0,0,0.3); z-index: 50; justify-content: flex-end;">
+    <div id="drawerPanel" style="width: 100%; max-width: 480px; background-color: var(--surface); height: 100%; border-left: 1px solid var(--border); padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+        <h3 id="drawerSkillName" class="text-16">Skill Details</h3>
+        <button id="drawerCloseBtn" type="button" class="btn btn-secondary btn-sm" aria-label="Close drawer">✕</button>
+      </div>
+      <div id="drawerContent" style="display: flex; flex-direction: column; gap: 16px;">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script src="report.js"></script>
+</body>
+</html>

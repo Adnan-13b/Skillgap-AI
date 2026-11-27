@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillGap AI — Resume Skill Gap Analyser</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Minimal Header -->
+  <header class="app-header">
+    <div class="container-max app-header-inner">
+      <a href="/" class="logo-text">SkillGap AI</a>
+      <nav class="nav-links">
+        <a href="/" class="nav-link active">Analyse</a>
+        <a href="/report" class="nav-link">Report</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container-max" style="padding-top: 40px; padding-bottom: 64px;">
+    
+    <!-- Hero (White, left-aligned, headline + 1 sentence) -->
+    <section style="margin-bottom: 32px;">
+      <h1 style="margin-bottom: 8px;">Compare technical roles. Prioritize your skill gaps.</h1>
+      <p class="text-muted text-16">
+        Analyze your resume across 2–3 target roles side-by-side to uncover high-impact skills that unlock multiple careers.
+      </p>
+    </section>
+
+    <!-- Error Banner (Hidden by default) -->
+    <div id="errorBanner" style="display: none; background-color: var(--badge-missing-bg); border: 1px solid #E8C4C1; color: var(--badge-missing-text); padding: 14px 18px; border-radius: 8px; margin-bottom: 24px;">
+      <p id="errorMessage" style="font-size: 13px; font-weight: 500;"></p>
+    </div>
+
+    <!-- 2-Column Grid: Upload (Left) & Role Selection (Right) -->
+    <div class="grid-2col" style="display: grid; grid-template-columns: 1fr 1.35fr; gap: 24px; align-items: start;">
+      
+      <!-- Left Column: Resume Upload & Samples -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        
+        <div class="card" style="padding: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
+            <h3 class="text-16">1. Upload Resume</h3>
+            <span class="text-12 text-muted">PDF or DOCX, max 5 MB</span>
+          </div>
+
+          <!-- Dropzone -->
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload resume file">
+            <input type="file" id="fileInput" style="display: none;" accept=".pdf,.docx" />
+            <p style="font-weight: 500; margin-bottom: 4px;">Choose a file or drag & drop here</p>
+            <p class="text-12 text-muted">Text-based PDF or Word document</p>
+          </div>
+
+          <!-- File Banner (Shown when file is selected) -->
+          <div id="fileBanner" style="display: none; margin-top: 12px; padding: 12px 14px; background-color: var(--bg); border: 1px solid var(--border); border-radius: 6px; align-items: center; justify-content: space-between;">
+            <div style="overflow: hidden; padding-right: 8px;">
+              <p id="fileName" style="font-weight: 600; font-size: 13px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;"></p>
+              <p id="fileSize" class="text-12 text-muted"></p>
+            </div>
+            <button id="removeFileBtn" type="button" class="btn btn-secondary btn-sm" aria-label="Remove selected file">Remove</button>
+          </div>
+        </div>
+
+        <!-- Preloaded Samples -->
+        <div class="card" style="padding: 20px;">
+          <h3 class="text-14" style="margin-bottom: 12px; color: var(--text-muted); font-weight: 500;">Or try a preloaded sample:</h3>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <button type="button" class="sample-btn btn btn-secondary" style="justify-content: flex-start; text-align: left; padding: 10px 12px;" data-sample="swe">
+              <div>
+                <span style="font-weight: 600; display: block; font-size: 13px;">Junior Full-Stack / SWE</span>
+                <span class="text-12 text-muted">React, Node, SQLite, Git, basic Docker</span>
+              </div>
+            </button>
+            <button type="button" class="sample-btn btn btn-secondary" style="justify-content: flex-start; text-align: left; padding: 10px 12px;" data-sample="ds">
+              <div>
+                <span style="font-weight: 600; display: block; font-size: 13px;">Aspiring Data / ML Grad</span>
+                <span class="text-12 text-muted">Pandas, Scikit-Learn, PyTorch, SQL</span>
+              </div>
+            </button>
+            <button type="button" class="sample-btn btn btn-secondary" style="justify-content: flex-start; text-align: left; padding: 10px 12px;" data-sample="devops">
+              <div>
+                <span style="font-weight: 600; display: block; font-size: 13px;">Cloud & DevOps Enthusiast</span>
+                <span class="text-12 text-muted">Linux, Bash, Docker, CI/CD, AWS</span>
+              </div>
+            </button>
+            <button type="button" class="sample-btn btn btn-secondary" style="justify-content: flex-start; text-align: left; padding: 10px 12px;" data-sample="scanned">
+              <div>
+                <span style="font-weight: 600; display: block; font-size: 13px;">Scanned / Image Test</span>
+                <span class="text-12 text-muted">Tests rejection diagnostic for scanned images</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Role Selection, Hours, Submit -->
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 20px;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <h3 class="text-16">2. Select Target Roles</h3>
+          <span id="roleCountLabel" class="text-12 text-muted">0 of 3 selected (choose 2–3)</span>
+        </div>
+
+        <!-- 6 Technical Roles Grid -->
+        <div id="rolesGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <p class="text-muted text-12">Loading roles taxonomy...</p>
+        </div>
+
+        <!-- Hours per week available (Part 2 Feature 3) -->
+        <div style="padding-top: 16px; border-top: 1px solid var(--border);">
+          <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px;">
+            Hours per week available for upskilling
+          </label>
+          <div style="display: flex; gap: 12px;">
+            <label class="btn btn-secondary" style="flex: 1; padding: 8px 12px; font-size: 13px; cursor: pointer;">
+              <input type="radio" name="hours_per_week" value="5" checked style="margin-right: 6px; accent-color: var(--accent);" />
+              5 hrs/week
+            </label>
+            <label class="btn btn-secondary" style="flex: 1; padding: 8px 12px; font-size: 13px; cursor: pointer;">
+              <input type="radio" name="hours_per_week" value="10" style="margin-right: 6px; accent-color: var(--accent);" />
+              10 hrs/week
+            </label>
+            <label class="btn btn-secondary" style="flex: 1; padding: 8px 12px; font-size: 13px; cursor: pointer;">
+              <input type="radio" name="hours_per_week" value="15" style="margin-right: 6px; accent-color: var(--accent);" />
+              15 hrs/week
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div style="padding-top: 12px; border-top: 1px solid var(--border);">
+          <button id="analyzeBtn" type="button" class="btn btn-primary" style="width: 100%; padding: 12px;" disabled>
+            Analyse resume
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Below the fold: How it works (3 steps) & Fairness note -->
+    <section style="margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--border);">
+      <h2 class="text-20" style="margin-bottom: 20px;">How it works</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 24px;">
+        <div class="card-sm">
+          <p style="font-weight: 600; font-size: 14px; margin-bottom: 6px;">1. Upload & Blind Masking</p>
+          <p class="text-muted text-13">
+            Extracts resume text and masks personal contact info and university names before evaluation to eliminate bias.
+          </p>
+        </div>
+        <div class="card-sm">
+          <p style="font-weight: 600; font-size: 14px; margin-bottom: 6px;">2. Multi-Role Evidence Rating</p>
+          <p class="text-muted text-13">
+            Inspects grounded quotes for required skills across your chosen roles, classifying evidence as Strong, Partial, or Missing.
+          </p>
+        </div>
+        <div class="card-sm">
+          <p style="font-weight: 600; font-size: 14px; margin-bottom: 6px;">3. Cross-Role Prioritization</p>
+          <p class="text-muted text-13">
+            Ranks skill gaps by role weight and shared necessity, highlighting linchpin skills that unlock multiple careers at once.
+          </p>
+        </div>
+      </div>
+      <p class="text-12 text-muted" style="text-align: center;">
+        Fairness note: Personal details and university names are masked before evaluation.
+      </p>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
